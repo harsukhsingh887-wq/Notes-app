@@ -21,7 +21,10 @@ try {
 
 //Routing middlewares
 app.use(express.json())
-app.use(cors())
+app.use(cors({
+    origin:"https://notes-app-i5r8.vercel.app/",
+    credentials:true
+}))
 app.use("/api/v1/noteapp" , noteRoutes)
 
 

@@ -6,6 +6,9 @@ import mongoose from "mongoose";
 import noteRoutes from "./routes/note.route.js"
 dotenv.config()
 const app = express();
+app.get("/", (req, res) => {
+    res.send("Hello from server made by me");
+});
 const port = process.env.PORT || 4002
 
 //database connection

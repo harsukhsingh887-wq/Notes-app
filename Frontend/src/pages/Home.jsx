@@ -1,6 +1,6 @@
 import React, { useContext } from 'react'
 import { NoteContext } from '../context/NoteContext'
-import Notecard from '../components/NoteCard'
+import Notecard from '../components/Notecard'
 
 
 function Home() {

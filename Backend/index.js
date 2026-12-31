@@ -21,10 +21,31 @@ try {
 
 //Routing middlewares
 app.use(express.json())
+// dynamic cors 
 app.use(cors({
-    origin:"https://notes-app-i5r8.vercel.app",
-    credentials:true
-}))
+    origin: (origin, callback) => {
+        if (!origin) {
+            return callback(null, true);
+        }
+
+        const allowedOrigins = [
+            /^http:\/\/localhost:5173$/,
+            /^https:\/\/notes-app-[a-z0-9-]+\.vercel\.app$/
+        ];
+
+        const isAllowed = allowedOrigins.some(pattern =>
+            pattern.test(origin)
+        );
+
+        if (isAllowed) {
+            callback(null, true);
+        } else {
+            callback(new Error("Not allowed by CORS"));
+        }
+    },
+    credentials: true
+}));
+
 app.use("/api/v1/noteapp" , noteRoutes)
 
 
